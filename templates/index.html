@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>قاعدة بيانات المستخدمين</title>
+</head>
+<body>
+    <h2>إضافة مستخدم جديد</h2>
+    <form method="post" action="/add">
+        الاسم: <input type="text" name="name" required>
+        البريد الإلكتروني: <input type="email" name="email" required>
+        <button type="submit">إضافة</button>
+    </form>
+    <h2>قائمة المستخدمين</h2>
+    <table border="1">
+        <tr>
+            <th>المعرف</th>
+            <th>الاسم</th>
+            <th>البريد الإلكتروني</th>
+            <th>تعديل</th>
+            <th>حذف</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user[0] }}</td>
+            <td>{{ user[1] }}</td>
+            <td>{{ user[2] }}</td>
+            <td><a href="/edit/{{ user[0] }}">تعديل</a></td>
+            <td><a href="/delete/{{ user[0] }}" onclick="return confirm('هل أنت متأكد من الحذف؟');">حذف</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

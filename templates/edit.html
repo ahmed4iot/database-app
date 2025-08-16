@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>تعديل مستخدم</title>
+</head>
+<body>
+    <h2>تعديل بيانات المستخدم</h2>
+    <form method="post">
+        الاسم: <input type="text" name="name" value="{{ user[1] }}" required>
+        البريد الإلكتروني: <input type="email" name="email" value="{{ user[2] }}" required>
+        <button type="submit">حفظ التعديلات</button>
+    </form>
+    <a href="/">العودة للقائمة</a>
+</body>
+</html>
